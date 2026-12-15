@@ -1,0 +1,7 @@
+accelerate
+matplotlib
+numpy
+pandas
+torch
+tqdm
+transformers
