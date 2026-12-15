@@ -1,10 +1,10 @@
 # Poker McPokerFace
 
-In five-card draw, what counts as a model’s decision if its reply is incomplete? I kept track of when the simulator had to choose a default move. That lets me go back through a hand and see which decisions the model actually made.
+When a language model gives an incomplete reply during a hand of five-card draw, the simulator has to make a move for it. I logged those moves separately so I could tell which decisions came from the model when reviewing a hand.
 
 [Open the five-card draw notebook](notebooks/PMCP_Final.ipynb)
 
-You can [check how replies are read](check_example.py) without loading a model. Running a game with the language model players requires the weights for the players you choose.
+You can [test the reply parser](check_example.py) without loading a model. To play a game, download the weights for each model you want at the table.
 
 ## Running the notebook
 
