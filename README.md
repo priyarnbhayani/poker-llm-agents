@@ -1,17 +1,22 @@
 # Poker McPokerFace
 
-Evaluate language model agents in a five-card draw simulator. The notebook combines game state, agent decisions and outcome logging.
+In five-card draw, what counts as a model’s decision if its reply is incomplete? I kept track of when the simulator had to choose a default move. That lets me go back through a hand and see which decisions the model actually made.
 
-## Notebook guide
+[Open the five-card draw notebook](notebooks/PMCP_Final.ipynb)
 
-Open these files in Jupyter. Saved cell outputs and execution metadata have been cleared. Review data paths, model downloads and API calls before running.
+You can [check how replies are read](check_example.py) without loading a model. Running a game with the language model players requires the weights for the players you choose.
 
-- [PMCP_Final](notebooks/PMCP_Final.ipynb)
-
-This source selection excludes the original data, credentials and model weights. Some experiments require additional local inputs.
-
-## Running the notebooks
+## Running the notebook
 
 Start with the deck, hand evaluator and rule-based player. Inspect the configuration table before loading model weights or mounting Drive. Record how often the response parser falls back to a default move. Compare players over the same deals and seat assignments so that card luck and turn order do not obscure the effect of the policy.
 
-Use a separate environment for this project. Install the main packages with `python -m pip install jupyterlab -r requirements.txt`. Run `python check_example.py` to check `extract_json_object` on small inputs without loading a model or reading the study data. Open the notebooks with `jupyter lab`. Check any installation cells against your hardware before running them.
+The example tests `extract_json_object` on a reply with two JSON objects and another that ends halfway through one. It runs without a GPU.
+
+```sh
+# In a separate Python environment
+python -m pip install jupyterlab -r requirements.txt
+python check_example.py
+jupyter lab
+```
+
+Review the installation cells and model paths before starting a game. The notebook omits saved outputs and execution counts.
